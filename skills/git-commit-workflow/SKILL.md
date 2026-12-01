@@ -43,13 +43,15 @@ Do not add attribution or sign-off unless requested. Leave hook-added metadata, 
 
 Execute Git mutations sequentially and stop on failure. After success, use the commit output for its hash and subject; do not read back the full message routinely. Repeat only for remaining in-scope groups, reusing known diffs unless hooks or concurrent edits changed them.
 
-### 3. Report and ask whether to push
+### 3. Report and handle pushing
 
 Run `git status --short` once after the last commit. Briefly report commit hashes/subjects and any remaining changes. Report validation only if it actually ran or the user asked about it; never imply tests passed.
 
-After completing the requested commits, ask `提交已完成，是否现在推送到远端？` with options `是，推送` / `否，暂不推送`, using an available structured question tool that permits approval questions (such as `request_user_input_async`, `AskUserQuestion`, or `AskQuestion`). If no permitted tool is available, ask in the final response. A commit summary alone does not complete this step. Wait for an explicit answer before pushing; silence is not approval.
+If nothing was committed, a requested commit is still failing, or the user declined pushing or asked to stop after committing, report and finish.
 
-If the user already requested pushing, proceed without asking again. If they explicitly declined pushing or asked to stop after this commit, report and finish without the question. Do not ask to push when there was nothing to commit or a commit failed.
+Treat `--push` in the skill invocation (e.g. `$git-commit-workflow --push`) as an explicit push request. When the user requests pushing by flag or in words, push once after all requested commits succeed, without asking again.
+
+Otherwise, ask `提交已完成，是否现在推送到远端？` with options `是，推送` / `否，暂不推送`, using an available structured question tool that permits approval questions (such as `request_user_input_async`, `AskUserQuestion`, or `AskQuestion`). If no permitted tool is available, ask in the final response. Wait for an explicit answer before pushing.
 
 On approval, use the configured upstream. If the destination is missing or ambiguous, ask for the remote/branch; on detached HEAD, report the blocker. Never force-push automatically. On decline, leave the commits local and finish.
 

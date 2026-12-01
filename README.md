@@ -37,7 +37,7 @@ Automates the Git commit process with intelligent file staging and Chinese commi
 - Continues when a hook appends `Co-authored-by: Cursor`; does not amend or halt for that trailer
 - Minimal inspect → commit → report and ask about pushing workflow, keeping related code, tests, and docs together
 - No automatic tests, lint, builds, or code review before committing
-- Asks whether to push after completing the requested commits; reuses an explicit push decision already given
+- Asks whether to push by default. Use `$git-commit-workflow --push` to push once after all requested commits succeed.
 
 ### 2. Code Review with Files
 `skills/code-review-with-files/SKILL.md`
