@@ -22,6 +22,7 @@ Daily development skills, primarily for frontend development, iOS, H5, and more.
 - **🔗 Yuque Document Fetching**: Fetch a single Yuque page through a local logged-in browser session
 - **⚡ Communication Modes**: Token-efficient concise responses for users who explicitly request brevity
 - **🖼️ UI from Screenshots**: Measure a design image, then implement matching size, spacing, color, and typography
+- **📱 [iOS Feature Verification](skills/verifying-ios-features/SKILL.md)** covers Simulator and physical device checks in Xcode Device Hub.
 
 ## 🚀 Skills
 
@@ -197,6 +198,17 @@ Implements or corrects app and web UI from a design image, screenshot, mockup, o
 - Reuses existing project tokens and components
 - Reports implementation changes and code-check results; final visual comparison stays with the user unless they ask for agent-side verification
 
+### 15. Verifying iOS Features
+
+[`skills/verifying-ios-features/SKILL.md`](skills/verifying-ios-features/SKILL.md)
+
+Use `$hw-cc-plugin:verifying-ios-features` in Codex to verify an iOS change, inspect a running app, or compare a screen with Figma.
+
+- Follows the project's verification rules and preserves the current session for inspection.
+- Shares one simulator across tasks and uses a physical device only on explicit request.
+- Includes a Python 3 helper for Xcode projects and workspaces with per-app launch arguments.
+- Reports build, installation, launch, and observed behavior separately, including skipped checks.
+
 ## 📦 Installation
 
 ### Claude Code
@@ -248,6 +260,7 @@ For detailed skill-specific documentation, refer to the individual skill files i
 - `skills/caveman/SKILL.md` - Concise communication mode
 - `skills/reconstructing-ui-from-screenshots/SKILL.md` - Screenshot-to-UI measurement and implementation workflow
 - `skills/reconstructing-ui-from-screenshots/scripts/analyze_ui_image.py` - Reference image measurement script
+- [Verifying iOS Features](skills/verifying-ios-features/SKILL.md) and its [build and launch helper](skills/verifying-ios-features/scripts/build_run.py)
 
 ---
 

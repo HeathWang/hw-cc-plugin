@@ -50,6 +50,7 @@ Primary skills live under `skills/<name>/SKILL.md`:
 - `java-to-nextjs`: Java 1.8 to Next.js TypeScript interface conversion.
 - `java-to-swift`: Java 1.8 to Swift Codable struct conversion.
 - `ios-i18n-workflow`: SwiftGen L10n localization workflow with helper scripts.
+- `verifying-ios-features` covers iOS runtime checks, live session inspection, and UI comparison on simulators and physical devices.
 - `question-answer`: read-only project Q&A workflow.
 - `improve-codebase-analytics`: architecture analysis report workflow for `docs/Analytics/`.
 - `to-prd`: convert settled context into a PRD.

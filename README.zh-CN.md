@@ -22,6 +22,7 @@
 - **🔗 语雀文档获取**：通过本地已登录浏览器会话获取单篇语雀文档
 - **⚡ 沟通模式**：在用户明确要求时提供更短、更省 token 的技术回复
 - **🖼️ 截图还原 UI**：先测量设计图，再按记录的尺寸、间距、颜色和排版实现界面
+- **📱 [iOS 功能验收](skills/verifying-ios-features/SKILL.md)** 支持通过 Xcode Device Hub 走查模拟器和真机。
 
 ## 🚀 Skills
 
@@ -219,6 +220,17 @@
 - 复用项目已有的 token 和组件
 - 汇报实现变更和代码检查结果；除非用户明确要求，最终视觉对比由用户完成
 
+### 15. Verifying iOS Features
+
+[`skills/verifying-ios-features/SKILL.md`](skills/verifying-ios-features/SKILL.md)
+
+在 Codex 中使用 `$hw-cc-plugin:verifying-ios-features` 验证 iOS 改动、查看调试现场或对照 Figma 核对界面。
+
+- 按项目约定决定何时验收，仅查看现状时保留当前会话。
+- 多个任务串行复用一台模拟器，用户明确指定时使用真机。
+- 附带 Python 3 脚本，支持 Xcode 工程、工作区及项目自定义启动参数。
+- 分别报告构建、安装、启动、实际操作结果和跳过项。
+
 ## 📦 安装
 
 ### Claude Code
@@ -270,6 +282,7 @@ Fetch and follow instructions from https://raw.githubusercontent.com/HeathWang/h
 - `skills/caveman/SKILL.md` - 简洁沟通模式
 - `skills/reconstructing-ui-from-screenshots/SKILL.md` - 截图还原 UI 的测量与实现工作流
 - `skills/reconstructing-ui-from-screenshots/scripts/analyze_ui_image.py` - 参考图测量脚本
+- [iOS 功能调试与验收](skills/verifying-ios-features/SKILL.md)及[构建与启动脚本](skills/verifying-ios-features/scripts/build_run.py)
 
 ---
 
