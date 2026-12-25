@@ -19,7 +19,7 @@ Check docs, scheme and code for expected behavior, minimum OS, configuration, ac
 
 Default to Simulator regardless of model, connection or Hub selection. Use hardware only on explicit request, including “my connected phone.” Report blockers without switching types. List other devices' results separately.
 
-In Xcode → Open Developer Tool → Device Hub, match model, OS and full UDID (Info for duplicates). Use that UDID throughout, never `booted`. In `cua_repl` run `var hub = await cua.getApp("DeviceHub")` alone first, then follow its API guide.
+Match model, OS and full UDID. Use that UDID throughout, never `booted`. Prefer Xcode → Open Developer Tool → Device Hub (Info for duplicates). When `cua_repl` is available, run `var hub = await cua.getApp("DeviceHub")` alone first, then follow its API guide.
 
 ### Simulator
 
@@ -27,6 +27,7 @@ In Xcode → Open Developer Tool → Device Hub, match model, OS and full UDID (
 
 - **Busy or starting** — Finish independent work, notify the user, poll every 30–60 seconds and resume automatically on the same UDID once idle. Never start another simulator, clone, switch, reinstall, interrupt or skip verification to bypass the wait.
 - **Idle** — Reuse a compatible simulator. Run `xcrun simctl bootstatus "$UDID" -b` only when all are off and nobody is starting one. Report missing models or runtimes. If Hub fails, use Simulator with the same UDID.
+- **Without GUI control** — Use `simctl` for device selection, launch and screenshots, and targeted XCUITest for interactions.
 
 ### Physical device
 
@@ -56,8 +57,10 @@ Use `--project` for standalone projects, `--target` for multiple apps, `--device
 
 - Reuse the live screen or select **View Screen** on hardware. If accessibility (AX) exposes only Hub controls, use fresh screenshots. For brief feedback, run `await hub.click([x, y])` immediately followed by `await hub.getAXStateAndScreenshot()` in one call. Check the outcome before retrying safely.
 - If control blocks camera or microphone access, pause control, preserve debugging, ask the user to capture on-device and reconnect to verify.
-- Check layout, feedback, state on return and relevant empty/error/retry states. For designs, convert to points using logical screen width. Check spacing, truncation, overlap and assets. Retest fixes on the same device.
-- Save only current evidence. Use `OUT=$(mktemp -d)` then `xcrun simctl io "$UDID" screenshot "$OUT/result.png"` or Hub on hardware (verify path, time and content). Keep sensitive captures local and preserve the session.
+- Check layout, feedback, state on return and relevant empty/error/retry states. For designs, convert to points using logical screen width. Check spacing, truncation, overlap and assets.
+- After fixes, rebuild and retest on the same device. Recapture affected states and cite only evidence from the final build.
+- Wait for the expected screen or control. Inspect each capture and retry within a timeout if still loading. Use `OUT=$(mktemp -d)` then `xcrun simctl io "$UDID" screenshot "$OUT/result.png"` or Hub on hardware. Verify path and time. Keep sensitive captures local.
+- Restore simulator settings you changed and preserve existing sessions. Stop only services you started. Never leave the app pointing to a stopped service.
 
 Report device type/model/OS, configuration, environment and separate build/install/launch results. Identify reused sessions without assuming current code. For each path give expected and observed behavior, evidence path and verdict.
 
